@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz d’histoire : crises et transitions démocratiques</title>
+<meta name="description" content="Quiz de révision : le Chili de 1970 à 1973, le Portugal et l’Espagne de 1974 à 1982.">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#14202f;--mute:#586376;--line:#d8dee8;--ok:#1d6b45;--okbg:#e3f3ea;--ko:#a3202b;--kobg:#fbe6e8;--chili:#1f4e9c;--port:#1c7a4a;--esp:#b3202e;--hero:#14202f;--herotx:#f4f6f9}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141c;--card:#182130;--ink:#e8ecf2;--mute:#9aa6b8;--line:#2b3749;--ok:#6fd1a0;--okbg:#17332a;--ko:#f08a93;--kobg:#3a1d22;--chili:#6c9ae6;--port:#5cc592;--esp:#ee7a85;--hero:#0a0e14}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.stripe{height:6px;background:linear-gradient(90deg,var(--chili) 33.3%,var(--port) 33.3% 66.6%,var(--esp) 66.6%)}
+header.top{background:var(--hero);color:var(--herotx);padding:14px 20px}
+header.top div{max-width:880px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header.top strong{font:700 1.05rem Georgia,serif}
+header.top span{font-size:.9rem;opacity:.75}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.hero{background:var(--hero);color:var(--herotx);padding:44px 0 56px}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);max-width:15em}
+.hero p{max-width:36em;opacity:.85;margin:14px 0 0;font-size:1.05rem}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:-34px}
+.th{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:10px;padding:16px;text-align:left;transition:transform .15s,box-shadow .15s}
+.th:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.th h3{font-size:1.2rem;color:var(--c)}
+.th .d{font-weight:700;margin:4px 0 2px}
+.th .n{color:var(--mute);font-size:.88rem}
+.th.all{--c:var(--ink)}
+section.block{padding:34px 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.how h3{font-size:1.05rem;margin-bottom:4px}
+.how p{margin:0;color:var(--mute);font-size:.95rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;margin:28px 0}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:0;background:var(--c,var(--ink));transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;color:var(--mute)}
+.tag{color:var(--c);font-weight:700}
+#q{font-size:1.4rem;margin:12px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px}
+.opt:hover:not(:disabled){border-color:var(--c)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ko{background:var(--kobg);border-color:var(--ko)}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;padding:12px 16px;border-left:4px solid var(--c);background:var(--bg);border-radius:0 8px 8px 0}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:11px 22px;font-weight:700;margin-top:18px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:8px}
+.score{font:700 3.4rem Georgia,serif;line-height:1}
+.row{display:grid;grid-template-columns:90px 1fr 54px;gap:10px;align-items:center;margin:8px 0;font-size:.95rem}
+.row .bar{margin:0;height:10px}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev p{margin:4px 0}
+.rev b{color:var(--ko)}
+.rev span{color:var(--ok);font-weight:700}
+.mute{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:.9rem}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header class="top"><div><strong>Cahier d’histoire</strong><span>Quiz de révision</span></div></header>
+
+<div id="home">
+<section class="hero"><div class="wrap">
+<h1>Crises et transitions démocratiques</h1>
+<p>Le Chili de 1970 à 1973, puis le Portugal et l’Espagne de 1974 à 1982 : trois trajectoires pour comprendre comment une démocratie s’effondre, ou renaît.</p>
+</div></section>
+<div class="wrap">
+<div class="themes" role="group" aria-label="Choisir un thème">
+<button class="th" style="--c:var(--chili)" data-t="Chili"><h3>Chili</h3><p class="d">1970 – 1973</p><p class="n">Allende, l’Unité populaire, Pinochet · 8 questions</p></button>
+<button class="th" style="--c:var(--port)" data-t="Portugal"><h3>Portugal</h3><p class="d">1932 – 1982</p><p class="n">Salazar, révolution des Œillets · 5 questions</p></button>
+<button class="th" style="--c:var(--esp)" data-t="Espagne"><h3>Espagne</h3><p class="d">1939 – 1982</p><p class="n">Franco, Juan Carlos, 23 février 1981 · 5 questions</p></button>
+<button class="th all" data-t="Tous"><h3>Tout le programme</h3><p class="d">18 questions</p><p class="n">Les trois thèmes mélangés</p></button>
+</div>
+<section class="block how">
+<div><h3>Une réponse par question</h3><p>Quatre propositions, une seule est juste.</p></div>
+<div><h3>Correction immédiate</h3><p>Chaque réponse est expliquée, avec les dates et les acteurs clés.</p></div>
+<div><h3>Bilan par thème</h3><p>À la fin, tu vois où tu es solide et ce qu’il faut revoir.</p></div>
+</section>
+</div>
+</div>
+
+<div class="wrap">
+<section id="quiz" class="panel" hidden>
+<div class="bar"><i id="pb"></i></div>
+<div class="meta"><span class="tag" id="cat"></span><span id="cnt"></span></div>
+<h2 id="q"></h2>
+<div class="opts" id="opts"></div>
+<div class="exp" id="exp" hidden></div>
+<button class="btn" id="next" hidden>Question suivante</button>
+</section>
+<section id="end" class="panel" hidden>
+<h2>Ton résultat</h2>
+<div class="score" id="sc"></div>
+<p id="msg"></p>
+<div id="by"></div>
+<div id="rev"></div>
+<button class="btn" id="again">Rejouer ce thème</button><button class="btn alt" id="menu">Changer de thème</button>
+</section>
+</div>
+
+<footer><div class="wrap">Sources : manuel et fiches de cours sur le Chili (1970-1973), le Portugal et l’Espagne (1974-1982).</div></footer>
+
+<script>
+var Q=[
+["Chili","À quelle date Salvador Allende est-il élu président du Chili ?",["4 septembre 1970","11 septembre 1973","4 septembre 1973","25 avril 1974"],0,"Allende est élu le 4 septembre 1970. Le 11 septembre 1973 est la date du coup d’État de Pinochet."],
+["Chili","Quelle alliance électorale permet la victoire d’Allende ?",["La Démocratie chrétienne","Le Parti national","L’Unité populaire","Le Front républicain"],2,"L’Unité populaire (UP) réunit les partis socialiste et communiste autour d’Allende."],
+["Chili","Avant 1970, quelle inégalité marque la société chilienne ?",["50 % des propriétaires possèdent 50 % des terres","10 % des propriétaires possèdent 86 % des terres fertiles","Le pays est privé de toute vie démocratique","L’armée contrôle l’économie"],1,"Le Chili est stable démocratiquement depuis les années 1940, mais très inégalitaire : 10 % des propriétaires possèdent 86 % des terres fertiles."],
+["Chili","Laquelle de ces mesures n’a PAS été menée par le gouvernement Allende ?",["La nationalisation des mines de cuivre","La réforme agraire","Des hausses de salaires de 40 à 60 %","La privatisation des banques"],3,"L’UP nationalise les banques, les industries de base et les mines, notamment celles de cuivre. Elle ne les privatise pas."],
+["Chili","Quelles sont les conséquences économiques de ces réformes ?",["Une baisse des prix et l’abondance","Une forte inflation et des pénuries de biens alimentaires","Un chômage nul et une croissance record","Une dévaluation volontaire de la monnaie"],1,"Les réformes entraînent une pénurie croissante et une très forte inflation, ce qui mécontente les classes moyennes."],
+["Chili","Que désigne la « marche des casseroles vides », organisée à Santiago en décembre 1971 ?",["Une manifestation contre les pénuries","Une fête populaire de l’UP","Une grève de l’armée","Une cérémonie de la réforme agraire"],0,"Cette manifestation, menée par l’opposition, proteste contre les difficultés d’approvisionnement."],
+["Chili","Pourquoi les États-Unis s’opposent-ils au gouvernement Allende ?",["Parce qu’il quitte l’ONU","Par crainte d’une contagion socialiste en Amérique latine, en pleine guerre froide","Parce qu’il refuse tout commerce extérieur","Parce que le Chili menace leur territoire"],1,"Les États-Unis utilisent l’arme économique (sanctions financières), et les compagnies américaines présentes au Chili s’opposent aux nationalisations et financent opposition et grèves."],
+["Chili","Quelle est la conséquence du coup d’État du général Pinochet, le 11 septembre 1973 ?",["Un régime semi-présidentiel","Une monarchie constitutionnelle","La chute de la République et une dictature jusqu’en 1990","Une alternance pacifique"],2,"Le coup d’État renverse le gouvernement élu et instaure la dictature de Pinochet, qui dure jusqu’en 1990."],
+["Portugal","Qui devient chef du gouvernement portugais en 1932 et instaure l’Estado Novo ?",["Marcello Caetano","António de Oliveira Salazar","António de Spínola","Mário Soares"],1,"Salazar, professeur d’économie à Coimbra, instaure l’Estado Novo : multipartisme interdit, presse censurée, opposants pourchassés par la police."],
+["Portugal","Dans quels territoires le Portugal mène-t-il des guerres coloniales à partir des années 1960 ?",["Brésil, Cap-Vert et Madère","Angola, Mozambique et Guinée-Bissau","Algérie, Maroc et Tunisie","Congo, Éthiopie et Somalie"],1,"Ces guerres coûteuses et traumatisantes pèsent sur la population et poussent beaucoup de Portugais à émigrer (notamment vers la France et le Brésil)."],
+["Portugal","Quel acteur renverse la dictature lors de la « révolution des Œillets » ?",["Le Parti socialiste","Les syndicats ouvriers","L’armée, dont le Mouvement des forces armées","Le roi"],2,"Des officiers contestent la politique coloniale. Le 25 avril 1974, l’armée renverse le régime sans violence."],
+["Portugal","Quel parti arrive en tête aux élections législatives d’avril 1975 ?",["Le Parti communiste","Le Parti socialiste de Mário Soares","L’extrême droite salazariste","Le Parti militaire"],1,"Le PS de Mário Soares gagne les élections de 1975. Soares devient Premier ministre en 1976, puis président de la République de 1986 à 1996."],
+["Portugal","Que prévoit la Constitution portugaise votée en avril 1976 ?",["Un régime semi-présidentiel, avec une place importante accordée à l’armée","Une monarchie parlementaire","Un régime militaire permanent","Un parti unique"],0,"La tutelle de l’armée ne disparaît qu’avec la réforme constitutionnelle de 1982."],
+["Espagne","Sur quelles institutions s’appuie la dictature de Franco, vainqueur de la guerre d’Espagne (1936-1939) ?",["Les syndicats et les partis","L’armée et l’Église","Les Cortes élues et la presse libre","Les États-Unis et l’URSS"],1,"Franco met en place une dictature particulièrement meurtrière dans ses premières années, appuyée sur l’armée et l’Église."],
+["Espagne","Quel rôle joue Juan Carlos après la mort de Franco en 1975 ?",["Il instaure une république","Il devient roi, nomme Adolfo Suárez en 1976 et engage la transition","Il maintient le franquisme jusqu’en 1990","Il quitte l’Espagne pour toujours"],1,"Désigné successeur par Franco, il devient roi. Suárez autorise le multipartisme et les syndicats, et rétablit l’autonomie de la Catalogne et du Pays basque."],
+["Espagne","Quand ont lieu les premières élections libres en Espagne ?",["20 novembre 1975","15 juin 1977","6 décembre 1978","23 février 1981"],1,"Elles ont lieu le 15 juin 1977. La Constitution est votée en 1978 puis ratifiée par référendum à une très large majorité (près de 90 %)."],
+["Espagne","Que se passe-t-il le 23 février 1981 ?",["Les socialistes gagnent les élections","Le colonel Tejero tente un coup d’État en prenant le Parlement en otage","Le roi abdique","Franco meurt"],1,"Le roi Juan Carlos intervient à la télévision pour défendre la Constitution de 1978 et la démocratie. Le coup d’État échoue."],
+["Espagne","Que marque la victoire des socialistes de Felipe González en 1982 ?",["La fin de la monarchie","La première alternance pacifique du pays","Le retour d’un régime autoritaire","L’entrée dans la CEE"],1,"Un an après le putsch manqué, cette victoire aux élections législatives marque la première alternance pacifique de l’Espagne."]
+];
+var C={Chili:"var(--chili)",Portugal:"var(--port)",Espagne:"var(--esp)",Tous:"var(--ink)"};
+var $=function(i){return document.getElementById(i)},cur,i,score,miss,theme,tot;
+function shuf(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function view(v){$("home").hidden=v!=="home";$("quiz").hidden=v!=="quiz";$("end").hidden=v!=="end";window.scrollTo(0,0)}
+function start(t){theme=t;cur=shuf(Q.filter(function(q){return t==="Tous"||q[0]===t}));i=0;score=0;miss=[];tot={};
+$("quiz").style.setProperty("--c",C[t]);view("quiz");ask()}
+function ask(){
+var q=cur[i],p=$("quiz");p.style.setProperty("--c",C[q[0]]);
+$("cat").textContent=q[0];$("cnt").textContent="Question "+(i+1)+" sur "+cur.length;
+$("pb").style.width=(i/cur.length*100)+"%";$("q").textContent=q[1];
+$("exp").hidden=true;$("next").hidden=true;$("opts").innerHTML="";
+shuf(q[2].map(function(t,k){return{t:t,c:k===q[3]}})).forEach(function(o){
+var b=document.createElement("button");b.className="opt";b.type="button";b.textContent=o.t;b.dataset.c=o.c;
+b.onclick=function(){pick(b,o.c)};$("opts").appendChild(b)});
+}
+function pick(b,ok){
+var q=cur[i];[].forEach.call($("opts").children,function(x){x.disabled=true;if(x.dataset.c==="true")x.classList.add("ok")});
+tot[q[0]]=tot[q[0]]||[0,0];tot[q[0]][1]++;
+if(ok){score++;tot[q[0]][0]++}else{b.classList.add("ko");miss.push({q:q[1],a:q[2][q[3]],e:q[4]})}
+$("exp").textContent=(ok?"Bonne réponse. ":"Réponse incorrecte. ")+q[4];$("exp").hidden=false;
+$("next").textContent=i===cur.length-1?"Voir mon résultat":"Question suivante";$("next").hidden=false;$("next").focus();
+}
+function end(){
+view("end");var n=cur.length,p=score/n;$("sc").textContent=score+" / "+n;
+$("msg").textContent=p>=.9?"Excellente maîtrise du sujet.":p>=.7?"Bon résultat : quelques points à consolider.":p>=.5?"Résultat moyen : relis les chapitres sur les points manqués.":"Il reste du travail : reprends les chapitres, puis réessaie.";
+var by=$("by");by.innerHTML="";
+Object.keys(tot).forEach(function(k){var r=document.createElement("div");r.className="row";
+var l=document.createElement("span");l.textContent=k;
+var b=document.createElement("div");b.className="bar";var f=document.createElement("i");f.style.width=(tot[k][0]/tot[k][1]*100)+"%";f.style.background=C[k];b.appendChild(f);
+var s=document.createElement("span");s.textContent=tot[k][0]+"/"+tot[k][1];
+r.appendChild(l);r.appendChild(b);r.appendChild(s);by.appendChild(r)});
+var rv=$("rev");rv.innerHTML="";
+if(miss.length){var h=document.createElement("h3");h.textContent="À revoir";h.style.marginTop="22px";rv.appendChild(h)}
+miss.forEach(function(m){var d=document.createElement("div");d.className="rev";
+var a=document.createElement("p"),b=document.createElement("b");b.textContent=m.q;a.appendChild(b);
+var c=document.createElement("p"),s=document.createElement("span");s.textContent=m.a;c.appendChild(s);
+var e=document.createElement("p");e.className="mute";e.textContent=m.e;
+d.appendChild(a);d.appendChild(c);d.appendChild(e);rv.appendChild(d)});
+}
+[].forEach.call(document.querySelectorAll(".th"),function(b){b.onclick=function(){start(b.dataset.t)}});
+$("again").onclick=function(){start(theme)};$("menu").onclick=function(){view("home")};
+$("next").onclick=function(){i++;if(i<cur.length)ask();else end()};
+</script>
+</body>
+</html>
